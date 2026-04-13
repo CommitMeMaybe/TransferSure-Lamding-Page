@@ -23,8 +23,90 @@ const staggerGrid = {
 };
 
 const RealTimeTrackingCard = () => {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+    // Individual controls for fine-grained sequencing
+    const controlsTick1 = useAnimation();
+    const controlsTickSVG1 = useAnimation();
+    const controlsPlane = useAnimation();
+    
+    const controlsTick2 = useAnimation();
+    const controlsTickSVG2 = useAnimation();
+    const controlsGear = useAnimation();
+    
+    const controlsTick3 = useAnimation();
+    const controlsTickSVG3 = useAnimation();
+    const controlsNaira = useAnimation();
+    const controlsWallet = useAnimation();
+
+    useEffect(() => {
+        if (isInView) {
+            const sequence = async () => {
+                // Phase 1: Sent
+                controlsPlane.start({
+                    x: [0, 150],
+                    y: [0, -20],
+                    opacity: [0, 1, 0],
+                    rotate: [0, 15],
+                    transition: { duration: 1.5, ease: "easeInOut" }
+                });
+                await new Promise(r => setTimeout(r, 800));
+                controlsTick1.start({ backgroundColor: "#00c950", transition: { duration: 0.4 } });
+                controlsTickSVG1.start({ opacity: 1, scale: [0, 1.2, 1], transition: { duration: 0.4 } });
+
+                await new Promise(r => setTimeout(r, 1000));
+
+                // Phase 2: Processing
+                controlsGear.start({
+                    rotate: 360,
+                    opacity: [0, 1, 1, 0],
+                    transition: { duration: 2, repeat: 1, ease: "linear" }
+                });
+                await new Promise(r => setTimeout(r, 1500));
+                controlsTick2.start({ backgroundColor: "#00c950", transition: { duration: 0.4 } });
+                controlsTickSVG2.start({ opacity: 1, scale: [0, 1.2, 1], transition: { duration: 0.4 } });
+
+                await new Promise(r => setTimeout(r, 1000));
+
+                // Phase 3: Received
+                controlsTick3.start({ backgroundColor: "#00c950", transition: { duration: 0.4 } });
+                controlsTickSVG3.start({ opacity: 1, scale: [0, 1.2, 1], transition: { duration: 0.4 } });
+                
+                // Naira Drop Animation
+                await new Promise(r => setTimeout(r, 400));
+                await controlsNaira.start({
+                    opacity: 1,
+                    y: [-40, 0],
+                    x: [20, 0],
+                    scale: [0.5, 1],
+                    transition: { 
+                        duration: 0.6, 
+                        type: "spring", 
+                        stiffness: 300, 
+                        damping: 15 
+                    }
+                });
+
+                // Wallet Reaction
+                controlsWallet.start({
+                    scale: [1, 1.25, 0.95, 1],
+                    rotate: [0, -10, 5, 0],
+                    transition: { duration: 0.5, ease: "easeOut" }
+                });
+                
+                // Final Naira settled feel
+                controlsNaira.start({
+                    y: [0, -2, 0],
+                    transition: { duration: 0.3, repeat: 1 }
+                });
+            };
+            sequence();
+        }
+    }, [isInView, controlsTick1, controlsTick2, controlsTick3, controlsTickSVG1, controlsTickSVG2, controlsTickSVG3, controlsPlane, controlsGear, controlsNaira, controlsWallet]);
+
     return (
-        <div className="tracker-card-new">
+        <div className="tracker-card-new" ref={ref}>
             <div className="tc-header">
                 <div className="tc-header-text">
                     <p className="tc-label">Transfer to</p>
@@ -39,36 +121,70 @@ const RealTimeTrackingCard = () => {
             </div>
             
             <div className="tc-status-list">
+                {/* Status 1 */}
                 <div className="tc-status-item">
-                    <div className="tc-tick-wrapper active">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <motion.div className="tc-tick-wrapper" animate={controlsTick1} initial={{ backgroundColor: "#e5e7eb", width: 24, height: 24, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        <motion.svg width="14" height="14" viewBox="0 0 24 24" fill="none" animate={controlsTickSVG1} initial={{ opacity: 0 }}>
                             <path d="M5 12L10 17L20 7" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                    </div>
+                        </motion.svg>
+                    </motion.div>
                     <span className="tc-status-text">Sent</span>
+                    <motion.div className="tc-anim-icon" animate={controlsPlane} initial={{ opacity: 0, x: 0 }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" />
+                        </svg>
+                    </motion.div>
                 </div>
                 
+                {/* Status 2 */}
                 <div className="tc-status-item">
-                    <div className="tc-tick-wrapper active">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <motion.div className="tc-tick-wrapper" animate={controlsTick2} initial={{ backgroundColor: "#e5e7eb", width: 24, height: 24, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        <motion.svg width="14" height="14" viewBox="0 0 24 24" fill="none" animate={controlsTickSVG2} initial={{ opacity: 0 }}>
                             <path d="M5 12L10 17L20 7" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                    </div>
+                        </motion.svg>
+                    </motion.div>
                     <span className="tc-status-text">Processing</span>
+                    <motion.div className="tc-anim-icon" animate={controlsGear} initial={{ opacity: 0, rotate: 0 }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                        </svg>
+                    </motion.div>
                 </div>
                 
+                {/* Status 3 */}
                 <div className="tc-status-item tc-last">
-                    <div className="tc-tick-wrapper active">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <motion.div className="tc-tick-wrapper" animate={controlsTick3} initial={{ backgroundColor: "#e5e7eb", width: 24, height: 24, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        <motion.svg width="14" height="14" viewBox="0 0 24 24" fill="none" animate={controlsTickSVG3} initial={{ opacity: 0 }}>
                             <path d="M5 12L10 17L20 7" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                    </div>
+                        </motion.svg>
+                    </motion.div>
                     <span className="tc-status-text">Received</span>
-                    <div className="tc-anim-icon tc-wallet-wrapper">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <rect x="2" y="6" width="20" height="14" rx="2" stroke="#e8940a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            <path d="M16 14H22V18H16V14Z" stroke="#e8940a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
+                    
+                    <div className="tc-wallet-container" style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                        <motion.div 
+                            className="tc-naira-coin" 
+                            animate={controlsNaira} 
+                            initial={{ opacity: 0, y: -20, x: 10 }}
+                            style={{ 
+                                position: 'absolute', 
+                                top: -15, 
+                                right: 8, 
+                                color: 'var(--primary-gold)', 
+                                fontWeight: 'bold',
+                                fontSize: '14px',
+                                zIndex: 5
+                            }}
+                        >
+                            ₦
+                        </motion.div>
+                        <motion.div className="tc-anim-icon tc-wallet-wrapper" animate={controlsWallet} initial={{ scale: 1 }}>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" />
+                                <path d="M4 6v12c0 1.1.9 2 2 2h14v-4" />
+                                <path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z" />
+                            </svg>
+                        </motion.div>
                     </div>
                 </div>
             </div>
@@ -77,15 +193,14 @@ const RealTimeTrackingCard = () => {
 };
 
 const EscalationTimelineCard = () => {
-    // ... Keep this unchanged for now ...
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
 
     const timelineItems = [
-      { time: "09:42", text: "Transfer flagged", color: "#e8940a", delay: 0 },
-      { time: "09:43", text: "Bank notified automatically", color: "#e8940a", delay: 0 },
-      { time: "09:51", text: "Resolution confirmed", color: "#e8940a", delay: 0 },
-      { time: "09:54", text: "₦150,000 returned", color: "#22c55e", delay: 0, textBold: true }
+      { time: "09:42", text: "Transfer flagged", color: "#e8940a", delay: 0.2 },
+      { time: "09:43", text: "Bank notified automatically", color: "#e8940a", delay: 0.7 },
+      { time: "09:51", text: "Resolution confirmed", color: "#e8940a", delay: 1.2 },
+      { time: "09:54", text: "₦150,000 returned", color: "#22c55e", delay: 1.7, textBold: true }
     ];
 
     return (
@@ -94,9 +209,56 @@ const EscalationTimelineCard = () => {
             <div className="tm-list">
               {timelineItems.map((item, i) => (
                   <div className="tm-item" key={i}>
-                      <div className="tm-dot" style={{ backgroundColor: item.color }} />
+                      <div className="tm-dot-wrapper" style={{ position: 'relative', width: 10, height: 10 }}>
+                          <motion.div 
+                            className="tm-dot-pulse"
+                            initial={{ scale: 1, opacity: 0 }}
+                            animate={isInView ? { 
+                                scale: [1, 2.5, 1], 
+                                opacity: [0, 0.5, 0] 
+                            } : {}}
+                            transition={{ 
+                                duration: 1, 
+                                delay: item.delay,
+                                ease: "easeOut"
+                            }}
+                            style={{ 
+                                position: 'absolute', 
+                                top: 0, left: 0, 
+                                width: '100%', height: '100%', 
+                                borderRadius: '50%', 
+                                backgroundColor: item.color 
+                            }}
+                          />
+                          <motion.div 
+                            className="tm-dot" 
+                            style={{ backgroundColor: "#e5e7eb" }}
+                            initial={{ backgroundColor: "#e5e7eb" }}
+                            animate={isInView ? { 
+                                backgroundColor: ["#e5e7eb", item.color],
+                                scale: [1, 1.2, 1]
+                            } : {}}
+                            transition={{ 
+                                duration: 0.5, 
+                                delay: item.delay + 0.3,
+                                ease: "backOut"
+                            }}
+                            style={{ width: 10, height: 10, borderRadius: "50%", position: 'relative', zIndex: 2 }}
+                          />
+                      </div>
                       <span className="tm-time">{item.time}</span>
-                      <span className="tm-text" style={{ color: item.textBold ? item.color : '#1a0f00', fontWeight: item.textBold ? '500' : '300' }}>{item.text}</span>
+                      <motion.span 
+                        className="tm-text" 
+                        initial={{ opacity: 0, x: -5 }}
+                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        transition={{ duration: 0.4, delay: item.delay + 0.4 }}
+                        style={{ 
+                            color: item.textBold ? item.color : '#1a0f00', 
+                            fontWeight: item.textBold ? '600' : '400' 
+                        }}
+                      >
+                        {item.text}
+                      </motion.span>
                   </div>
               ))}
             </div>
