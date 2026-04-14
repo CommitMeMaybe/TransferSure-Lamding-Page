@@ -32,7 +32,7 @@ const RealTimeTrackingCard = () => {
                 });
                 await new Promise(r => setTimeout(r, 800));
                 controlsTick1.start({ backgroundColor: "#00c950", transition: { duration: 0.4 } });
-                controlsTickSVG1.start({ opacity: 1, scale: [0, 1.2, 1], transition: { duration: 0.4 } });
+                controlsTickSVG1.start({ scale: [0, 1.2, 1], transition: { duration: 0.4, ease: "backOut" } });
 
                 await new Promise(r => setTimeout(r, 1000));
 
@@ -43,12 +43,12 @@ const RealTimeTrackingCard = () => {
                 });
                 await new Promise(r => setTimeout(r, 1500));
                 controlsTick2.start({ backgroundColor: "#00c950", transition: { duration: 0.4 } });
-                controlsTickSVG2.start({ opacity: 1, scale: [0, 1.2, 1], transition: { duration: 0.4 } });
+                controlsTickSVG2.start({ scale: [0, 1.2, 1], transition: { duration: 0.4, ease: "backOut" } });
 
                 await new Promise(r => setTimeout(r, 1000));
 
                 controlsTick3.start({ backgroundColor: "#00c950", transition: { duration: 0.4 } });
-                controlsTickSVG3.start({ opacity: 1, scale: [0, 1.2, 1], transition: { duration: 0.4 } });
+                controlsTickSVG3.start({ scale: [0, 1.2, 1], transition: { duration: 0.4, ease: "backOut" } });
                 
                 await new Promise(r => setTimeout(r, 400));
                 await controlsNaira.start({
@@ -106,6 +106,21 @@ const RealTimeTrackingCard = () => {
                             <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" />
                         </svg>
                     </motion.div>
+                    <motion.svg 
+                        width="14" 
+                        height="14" 
+                        viewBox="0 0 24 24" 
+                        fill="none"
+                        stroke="white" 
+                        strokeWidth="3" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                        animate={controlsTickSVG1}
+                        initial={{ scale: 0 }}
+                        style={{ position: 'absolute', marginLeft: '5px' }}
+                    >
+                        <path d="M5 12L10 17L20 7"/>
+                    </motion.svg>
                 </div>
                 
                 <div className="tracker-card__status-item" role="listitem">
@@ -120,6 +135,21 @@ const RealTimeTrackingCard = () => {
                             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z" />
                         </svg>
                     </motion.div>
+                    <motion.svg 
+                        width="14" 
+                        height="14" 
+                        viewBox="0 0 24 24" 
+                        fill="none"
+                        stroke="white" 
+                        strokeWidth="3" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                        animate={controlsTickSVG2}
+                        initial={{ scale: 0 }}
+                        style={{ position: 'absolute', marginLeft: '5px' }}
+                    >
+                        <path d="M5 12L10 17L20 7"/>
+                    </motion.svg>
                 </div>
                 
                 <div className="tracker-card__status-item tracker-card__status-item--last" role="listitem">
@@ -144,6 +174,21 @@ const RealTimeTrackingCard = () => {
                             </svg>
                         </motion.div>
                     </div>
+                    <motion.svg 
+                        width="14" 
+                        height="14" 
+                        viewBox="0 0 24 24" 
+                        fill="none"
+                        stroke="white" 
+                        strokeWidth="3" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                        animate={controlsTickSVG3}
+                        initial={{ scale: 0 }}
+                        style={{ position: 'absolute', marginLeft: '5px' }}
+                    >
+                        <path d="M5 12L10 17L20 7"/>
+                    </motion.svg>
                 </div>
             </div>
         </div>
@@ -155,10 +200,10 @@ const EscalationTimelineCard = () => {
     const isInView = useInView(ref, { once: true, margin: "-100px" });
 
     const timelineItems = [
-      { time: "09:42", text: "Transfer flagged", color: "#e8940a", delay: 0.2 },
-      { time: "09:43", text: "Bank notified automatically", color: "#e8940a", delay: 0.7 },
-      { time: "09:51", text: "Resolution confirmed", color: "#e8940a", delay: 1.2 },
-      { time: "09:54", text: "₦150,000 returned", color: "#22c55e", delay: 1.7, textBold: true }
+      { time: "09:42", text: "Transfer flagged", color: "#e8940a", delay: 0.4 },
+      { time: "09:43", text: "Bank notified automatically", color: "#e8940a", delay: 1.4 },
+      { time: "09:51", text: "Resolution confirmed", color: "#e8940a", delay: 2.4 },
+      { time: "09:54", text: "₦150,000 returned", color: "#22c55e", delay: 3.4, textBold: true }
     ];
 
     return (
@@ -174,7 +219,7 @@ const EscalationTimelineCard = () => {
                                 opacity: [0, 0.5, 0] 
                             } : {}}
                             transition={{ 
-                                duration: 1, 
+                                duration: 1.5, 
                                 delay: item.delay,
                                 ease: "easeOut"
                             }}
@@ -189,8 +234,8 @@ const EscalationTimelineCard = () => {
                                 scale: [1, 1.2, 1]
                             } : {}}
                             transition={{ 
-                                duration: 0.5, 
-                                delay: item.delay + 0.3,
+                                duration: 0.8, 
+                                delay: item.delay + 0.5,
                                 ease: "backOut"
                             }}
                           />
@@ -200,7 +245,7 @@ const EscalationTimelineCard = () => {
                         className="timeline-card__text" 
                         initial={{ opacity: 0, x: -5 }}
                         animate={isInView ? { opacity: 1, x: 0 } : {}}
-                        transition={{ duration: 0.4, delay: item.delay + 0.4 }}
+                        transition={{ duration: 0.6, delay: item.delay + 0.8 }}
                         style={{ 
                             color: item.textBold ? item.color : '#1a0f00', 
                             fontWeight: item.textBold ? '600' : '400' 

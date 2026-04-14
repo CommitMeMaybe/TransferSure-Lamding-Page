@@ -633,7 +633,7 @@ h1, h2, h3, h4 {
 .tracker-card__status-item {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-xl);
   position: relative;
   height: 24px;
 }
