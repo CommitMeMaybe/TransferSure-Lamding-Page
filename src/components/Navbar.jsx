@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
@@ -9,30 +9,46 @@ const Navbar = () => {
   
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const navLinks = [
+    { href: '#how-it-works', label: 'How It Works' },
+    { href: '#features', label: 'Features' },
+    { href: '#pricing', label: 'Pricing' },
+    { href: '#faq', label: 'FAQ' }
+  ];
+
   return (
     <motion.nav 
       className="navbar"
       style={{ backgroundColor, backdropFilter, boxShadow }}
+      role="navigation"
+      aria-label="Main navigation"
     >
-      <div className="nav-logo">
-        <h2>TransferSure</h2>
+      <div className="navbar__logo">
+        <a href="#" aria-label="TransferSure - Go to homepage">
+          <h2>TransferSure</h2>
+        </a>
       </div>
       
-      {/* Desktop Links */}
-      <ul className="nav-links">
-        <li><a href="#how-it-works">How It Works</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#faq">FAQ</a></li>
+      <ul className="navbar__links" role="list">
+        {navLinks.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} aria-label={link.label}>{link.label}</a>
+          </li>
+        ))}
       </ul>
-      <div className="nav-actions">
-        <button className="btn-outline">Track a Transfer</button>
-        <button className="btn-accent">Get Started Free</button>
+      <div className="navbar__actions">
+        <button className="btn btn--outline" aria-label="Track a transfer">Track a Transfer</button>
+        <button className="btn btn--accent" aria-label="Get started for free">Get Started Free</button>
       </div>
 
-      {/* Hamburger Icon */}
-      <button className="mobile-menu-btn" onClick={() => setMenuOpen(!menuOpen)}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <button 
+        className="navbar__mobile-btn" 
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-expanded={menuOpen}
+        aria-controls="mobile-menu"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {menuOpen ? (
             <path d="M18 6L6 18M6 6l12 12" />
           ) : (
@@ -41,24 +57,26 @@ const Navbar = () => {
         </svg>
       </button>
 
-      {/* Mobile Menu Content */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div 
-            className="mobile-menu open"
+            id="mobile-menu"
+            className="navbar__mobile-menu navbar__mobile-menu--open"
+            role="menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
           >
-            <ul className="nav-links" onClick={() => setMenuOpen(false)}>
-              <li><a href="#how-it-works">How It Works</a></li>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#pricing">Pricing</a></li>
-              <li><a href="#faq">FAQ</a></li>
+            <ul className="navbar__links" role="list">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} role="menuitem" onClick={() => setMenuOpen(false)}>{link.label}</a>
+                </li>
+              ))}
             </ul>
-            <div className="nav-actions">
-              <button className="btn-outline">Track a Transfer</button>
-              <button className="btn-accent" onClick={() => setMenuOpen(false)}>Get Started Free</button>
+            <div className="navbar__actions">
+              <button className="btn btn--outline" aria-label="Track a transfer">Track a Transfer</button>
+              <button className="btn btn--accent" aria-label="Get started for free" onClick={() => setMenuOpen(false)}>Get Started Free</button>
             </div>
           </motion.div>
         )}

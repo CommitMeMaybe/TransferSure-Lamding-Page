@@ -1,17 +1,18 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-
-const itemVariant = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" } }
-};
+import { itemVariant, viewportOptions } from '../utils/animations';
 
 const FeatureCard = ({ title, description }) => {
   return (
-    <motion.div className="feature-card" variants={itemVariant}>
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </motion.div>
+    <motion.article 
+      className="feature-card" 
+      variants={itemVariant}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOptions}
+    >
+      <h3 className="feature-card__title">{title}</h3>
+      <p className="feature-card__desc">{description}</p>
+    </motion.article>
   );
 };
 

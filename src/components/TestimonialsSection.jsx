@@ -1,15 +1,32 @@
-import React from 'react';
-import TestimonialCard from './TestimonialCard';
-import { motion } from 'framer-motion';
+import { motion, useAnimation } from 'framer-motion';
+import { staggerGridSlow, itemVariant, viewportOptions } from '../utils/animations';
 
-const staggerGrid = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" } }
+const TestimonialCard = ({ name, role, message, initial }) => {
+  return (
+    <motion.article 
+      className="testimonial-card" 
+      variants={itemVariant}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOptions}
+    >
+      <div className="testimonial-card__stars" aria-label="5 out of 5 stars" role="img">
+        {[...Array(5)].map((_, i) => (
+          <svg key={i} width="20" height="20" viewBox="0 0 24 24" fill="#e8940a" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+        ))}
+      </div>
+      <blockquote className="testimonial-card__quote">"{message}"</blockquote>
+      <div className="testimonial-card__author">
+        <div className="testimonial-card__avatar" aria-hidden="true">{initial}</div>
+        <div>
+          <cite className="testimonial-card__name">{name}</cite>
+          <p className="testimonial-card__role">{role}</p>
+        </div>
+      </div>
+    </motion.article>
+  );
 };
 
 const TestimonialsSection = () => {
@@ -18,25 +35,25 @@ const TestimonialsSection = () => {
       className="testimonials"
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={fadeUp}
+      viewport={viewportOptions}
+      variants={staggerGridSlow}
+      aria-labelledby="testimonials-heading"
     >
       <div className="container">
-        <p className="section-tag" style={{ color: 'var(--primary-gold)' }}>REAL STORIES</p>
-        <h2 className="problem-title">
-          <span className="light">Real money.</span>
-          <span className="bold">Real impact.</span>
+        <p className="section-tag section-tag--gold">REAL STORIES</p>
+        <h2 id="testimonials-heading" className="problem__title">
+          <span className="problem__title-light">Real money.</span>
+          <span className="problem__title-bold">Real impact.</span>
         </h2>
-        <p className="problem-desc" style={{ marginBottom: '40px' }}>
+        <p className="problem__desc testimonials__subtitle">
           From Nigerians who stopped hoping and started knowing.
         </p>
 
         <motion.div 
-          className="testimonials-grid-new"
-          variants={staggerGrid}
+          className="testimonials__grid"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={viewportOptions}
         >
           <TestimonialCard 
             message="I thought my ₦150k was gone forever. TransferSure had it resolved in 20 minutes. I was in shock."
